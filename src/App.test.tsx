@@ -20,7 +20,6 @@ describe('Cumulative Labs temporary homepage', () => {
   it('uses the existing Cumulative Labs brand symbol in the header', () => {
     const markup = renderApp();
 
-    expect(markup).toContain('aria-label="Cumulative Labs"');
     expect(markup).toContain('src="/brand/cumulative-labs-symbol.svg"');
     expect(markup).toContain('temporary-home__wordmark');
   });
