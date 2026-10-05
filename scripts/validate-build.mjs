@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
-const contactLiteral = ['accounts', 'cumulativelabs.ai'].join('@');
 const requiredFiles = [
   'index.html',
   'robots.txt',
@@ -18,10 +17,28 @@ const requiredFiles = [
 
 const failures = [];
 const html = await readFile(join(dist, 'index.html'), 'utf8');
-for (const text of ['<h1', 'Private Research System', 'League Vector', 'Hypothetical scenario', '<footer']) {
+
+for (const text of [
+  '<h1',
+  'Building Cumulative OS',
+  'Complex underneath.',
+  'Simple in the hand.',
+  'Cumulative Labs is building a new operating layer for how work gets done.',
+  '/brand/cumulative-labs-symbol.svg',
+  '<footer',
+]) {
   if (!html.includes(text)) failures.push(`Prerendered HTML is missing: ${text}`);
 }
-if (!html.includes('not a product demonstration')) failures.push('Illustrative disclaimer missing from HTML');
+
+for (const text of [
+  'See What We’re Building',
+  'Private Research System',
+  'League Vector',
+  'Contact Cumulative Labs',
+]) {
+  if (html.includes(text)) failures.push(`Temporary homepage still contains retired live copy: ${text}`);
+}
+
 for (const file of requiredFiles) {
   try {
     const info = await stat(join(dist, file));
@@ -40,24 +57,26 @@ async function walk(directory) {
     else if (/\.(?:html|js|css|svg|xml|txt|webmanifest)$/.test(path)) textFiles.push(path);
   }
 }
+
 await walk(dist);
 const output = (await Promise.all(textFiles.map((file) => readFile(file, 'utf8')))).join('\n');
 
 for (const text of [
-  'Intelligence',
-  'Private Research System',
-  'League Vector',
-  'Evidence Over Confidence',
-  contactLiteral,
+  'Cumulative Labs',
+  'Building Cumulative OS',
+  'Complex underneath.',
+  'Simple in the hand.',
 ]) {
   if (!output.includes(text)) failures.push(`Production output is missing required text: ${text}`);
 }
+
 for (const text of [
-  ['hello', 'cumulativelabs.com'].join('@'),
   ['href=', '"#"'].join(''),
   ['lorem', 'ipsum'].join(' '),
 ]) {
-  if (output.toLowerCase().includes(text.toLowerCase())) failures.push(`Production output contains prohibited text: ${text}`);
+  if (output.toLowerCase().includes(text.toLowerCase())) {
+    failures.push(`Production output contains prohibited text: ${text}`);
+  }
 }
 
 if (failures.length > 0) {
@@ -65,4 +84,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Build validation passed across ${textFiles.length} text assets.`);
+console.log(`Temporary homepage build validation passed across ${textFiles.length} text assets.`);
