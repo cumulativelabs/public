@@ -12,7 +12,7 @@ export default function App() {
       <div className="temporary-home__ring" aria-hidden="true" />
 
       <header className="temporary-home__header">
-        <div className="temporary-home__brand" aria-label="Cumulative Labs">
+        <div className="temporary-home__brand">
           <img
             className="temporary-home__mark"
             src="/brand/cumulative-labs-symbol.svg"
