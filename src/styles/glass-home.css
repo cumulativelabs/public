@@ -102,8 +102,8 @@ body, h1, p {
 
 .home h1 {
   margin-block: clamp(1.5rem, 3.5vw, 4rem) clamp(1.5rem, 2.9vw, 3.375rem);
-  /* Keep part of the size relative to the reader's font setting at every width. */
-  font-size: clamp(2.375rem, 0.625rem + 3.75vw, 5.5rem);
+  /* Type follows the reader's font size. Keep each step stable during zoom. */
+  font-size: 3.625rem;
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1.14;
@@ -111,6 +111,27 @@ body, h1, p {
 
 .home h1 span {
   display: block;
+}
+
+@media (max-width: 79.99rem) {
+  .home h1 { font-size: 3rem; }
+}
+
+@media (max-width: 59.99rem) {
+  .home h1 { font-size: 2.75rem; }
+  .home__hero { grid-template-columns: 62% 38%; }
+}
+
+@media (max-width: 35rem) {
+  .home h1 { font-size: 2.0625rem; }
+}
+
+@media (max-width: 22rem) {
+  .home h1 { font-size: 1.8125rem; }
+}
+
+@media (max-width: 19.5rem) {
+  .home h1 { font-size: 1.6rem; }
 }
 
 .home__intro {
@@ -227,7 +248,6 @@ body, h1, p {
   }
 
   .home h1 {
-    font-size: clamp(1.6rem, 0.25rem + 7.85vw, 4.5rem);
     line-height: 1.2;
     margin-block: clamp(1.25rem, 3.8svh, 2.75rem) clamp(1rem, 3svh, 2rem);
   }

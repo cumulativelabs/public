@@ -71,13 +71,19 @@ describe('Cumulative Labs Glass homepage', () => {
     expect(images[1]).toMatch(/fetchpriority="high"/i);
   });
 
-  it('keeps both headline layouts responsive to text enlargement', async () => {
+  it('enlarges the headline under page zoom on phones, tablets and desktops', async () => {
     const css = await readFile(new URL('./styles/glass-home.css', import.meta.url), 'utf8');
-    const sizes = [...css.matchAll(/\.home h1\s*\{[^}]*?font-size:\s*([^;]+);/g)];
+    const rules = [...css.matchAll(/(?:@media \(max-width: ([\d.]+)rem\)\s*\{\s*)?\.home h1\s*\{[^}]*?font-size:\s*([^;]+);/g)];
+    const displayed = (width: number, zoom: number) => {
+      const match = rules.filter(([, max]) => !max || width / zoom <= Number(max) * 16).pop();
+      expect(match?.[2]).toMatch(/^[\d.]+rem$/);
+      return parseFloat(match![2]) * 16 * zoom;
+    };
 
-    expect(sizes).toHaveLength(2);
-    for (const [, size] of sizes) {
-      expect(size).toMatch(/^clamp\([\d.]+rem, [\d.]+rem \+ [\d.]+vw, [\d.]+rem\)$/);
+    for (const width of [320, 390, 740, 768, 1024, 1280, 1440, 1920, 2560]) {
+      const initial = displayed(width, 1);
+      expect(displayed(width, 2)).toBeGreaterThanOrEqual(initial * 1.35);
+      expect(displayed(width, 4)).toBeGreaterThanOrEqual(initial * 2);
     }
   });
 
