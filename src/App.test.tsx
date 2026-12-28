@@ -80,7 +80,7 @@ describe('Cumulative Labs Glass homepage', () => {
       return parseFloat(match![2]) * 16 * zoom;
     };
 
-    for (const width of [320, 390, 740, 768, 1024, 1280, 1440, 1920, 2560]) {
+    for (let width = 320; width <= 3840; width++) {
       const initial = displayed(width, 1);
       expect(displayed(width, 2)).toBeGreaterThanOrEqual(initial * 1.35);
       expect(displayed(width, 4)).toBeGreaterThanOrEqual(initial * 2);
