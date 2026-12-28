@@ -26,6 +26,20 @@ export default function App() {
           </p>
         </div>
         <div className="home__glass" aria-hidden="true">
+          {/* Fade near-white studio light to transparency if a viewer recolors the page. */}
+          <svg width="0" height="0" focusable="false" aria-hidden="true">
+            <defs>
+              <filter id="glass-paper" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="1 0 0 0 0
+                          0 1 0 0 0
+                          0 0 1 0 0
+                          -1.25 -3 -0.75 4.86 0"
+                />
+              </filter>
+            </defs>
+          </svg>
           <img
             src="/visuals/glass-c.webp"
             alt=""

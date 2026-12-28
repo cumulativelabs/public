@@ -81,6 +81,17 @@ describe('Cumulative Labs Glass homepage', () => {
     }
   });
 
+  it('declares the white canvas and removes the white matte from the glass', async () => {
+    const css = await readFile(new URL('./styles/glass-home.css', import.meta.url), 'utf8');
+    const manifest = JSON.parse(await readFile(new URL('../public/site.webmanifest', import.meta.url), 'utf8'));
+    expect(manifest.background_color).toBe('#ffffff');
+    expect(manifest.theme_color).toBe('#ffffff');
+    expect(css).toContain('color-scheme: only light');
+    expect(css).toContain('--paper: #fff;');
+    expect(css).toContain('filter: url(#glass-paper)');
+    expect(renderApp()).toContain('id="glass-paper"');
+  });
+
   it('keeps the light pass opt-in to motion and plays it once', async () => {
     const css = await readFile(new URL('./styles/glass-home.css', import.meta.url), 'utf8');
     expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.home__glass::after\s*\{[^}]*animation: glass-sheen/);

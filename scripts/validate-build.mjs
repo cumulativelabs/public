@@ -20,6 +20,9 @@ const failures = [];
 const html = await readFile(join(dist, 'index.html'), 'utf8');
 
 for (const text of [
+  '<meta name="color-scheme" content="only light"',
+  '<meta name="theme-color" content="#ffffff"',
+  'id="glass-paper"',
   '<h1',
   'Building Cumulative OS',
   'Complex underneath.',

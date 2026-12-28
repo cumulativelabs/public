@@ -1,5 +1,6 @@
 :root {
-  --paper: #fdfdfe;
+  color-scheme: only light;
+  --paper: #fff;
   --ink: #15141c;
   --secondary: #4c4b59;
   --rule: rgb(21 20 28 / 15%);
@@ -11,6 +12,11 @@
 
 * {
   box-sizing: border-box;
+}
+
+body, #root, .home {
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 body, h1, p {
@@ -126,22 +132,21 @@ body, h1, p {
   margin-block: -11%;
   overflow: hidden;
   pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 89%, transparent);
+  mask-composite: intersect;
+}
+
+.home__glass svg {
+  position: absolute;
 }
 
 .home__glass img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.home__glass::before {
-  z-index: 1;
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to right, var(--paper), transparent 10%, transparent 90%, var(--paper)),
-    linear-gradient(to bottom, var(--paper), transparent 8%, transparent 89%, var(--paper));
+  filter: url(#glass-paper);
 }
 
 /* A single light pass. The default presentation is still. */
