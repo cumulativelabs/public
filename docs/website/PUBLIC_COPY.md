@@ -1,18 +1,18 @@
-# Cumulative Labs Homepage — Temporary Public Copy
+# Cumulative Labs — Glass homepage
 
-Status: temporary public homepage.
+Single-page design for Cumulative Labs.
 
 ## metadata
 
 Title: Cumulative Labs
 
-Description: Cumulative Labs is building a new operating layer for how work gets done.
+Description: Cumulative Labs is building Cumulative OS to bring your team’s notes, decisions and job history together in one conversation.
 
 ## header
 
 Cumulative Labs
 
-Building quietly · 2026
+Intelligence that compounds.
 
 ## hero
 
@@ -22,7 +22,7 @@ Complex underneath.
 
 Simple in the hand.
 
-Cumulative Labs is building a new operating layer for how work gets done.
+We’re bringing your team’s notes, decisions and job history together in one conversation.
 
 ## footer
 

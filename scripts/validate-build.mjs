@@ -6,6 +6,7 @@ const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const requiredFiles = [
   'index.html',
   'robots.txt',
+  'visuals/glass-c.webp',
   'sitemap.xml',
   'site.webmanifest',
   'brand/cumulative-labs-horizontal.svg',
@@ -19,24 +20,30 @@ const failures = [];
 const html = await readFile(join(dist, 'index.html'), 'utf8');
 
 for (const text of [
+  '<meta name="color-scheme" content="only light"',
+  '<meta name="theme-color" content="#ffffff"',
+  'id="glass-paper"',
   '<h1',
   'Building Cumulative OS',
   'Complex underneath.',
   'Simple in the hand.',
-  'Cumulative Labs is building a new operating layer for how work gets done.',
+  'We’re bringing your team’s notes, decisions and job history together in one conversation.',
   '/brand/cumulative-labs-symbol.svg',
+  'Intelligence that compounds.',
+  '/visuals/glass-c.webp',
   '<footer',
 ]) {
   if (!html.includes(text)) failures.push(`Prerendered HTML is missing: ${text}`);
 }
 
 for (const text of [
+  'Building quietly',
   'See What We’re Building',
   'Private Research System',
   'League Vector',
   'Contact Cumulative Labs',
 ]) {
-  if (html.includes(text)) failures.push(`Temporary homepage still contains retired live copy: ${text}`);
+  if (html.includes(text)) failures.push(`Glass homepage still contains retired live copy: ${text}`);
 }
 
 for (const file of requiredFiles) {
@@ -84,4 +91,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Temporary homepage build validation passed across ${textFiles.length} text assets.`);
+console.log(`Glass homepage build validation passed across ${textFiles.length} text assets.`);

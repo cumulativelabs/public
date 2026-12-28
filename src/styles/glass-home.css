@@ -1,0 +1,286 @@
+:root {
+  color-scheme: only light;
+  --paper: #fff;
+  --ink: #15141c;
+  --secondary: #4c4b59;
+  --rule: rgb(21 20 28 / 15%);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, #root, .home {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body, h1, p {
+  margin: 0;
+}
+
+.home {
+  overflow-wrap: anywhere;
+  --gutter: clamp(1rem, 5.2vw, 6rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  overflow-x: clip;
+}
+
+.home__header, .home__footer, .home__brand, .home__eyebrow {
+  display: flex;
+  align-items: center;
+}
+
+.home__header, .home__footer {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.home__header {
+  min-height: clamp(5rem, 14svh, 9rem);
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home__brand {
+  gap: 0.28em;
+  font-size: clamp(1.25rem, 1.85vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.048em;
+  line-height: 1.05;
+}
+
+.home__brand img {
+  width: 2.08em;
+  height: auto;
+  margin-left: -0.19em;
+}
+
+.home__tagline, .home__eyebrow {
+  font: 400 clamp(0.8125rem, 1vw, 1rem) / 1.45 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: var(--secondary);
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.home__hero {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding-block: 2rem;
+}
+
+.home__copy {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 2.5svh;
+}
+
+.home__eyebrow {
+  gap: 1em;
+}
+
+.home__eyebrow::before {
+  content: "";
+  width: 3.2em;
+  height: 3px;
+  background: linear-gradient(90deg, #ff7a00, #ff2d8d, #8a2be2);
+}
+
+.home h1 {
+  margin-block: clamp(1.5rem, 3.5vw, 4rem) clamp(1.5rem, 2.9vw, 3.375rem);
+  /* Type follows the reader's font size. Keep each step stable during zoom. */
+  font-size: 3.625rem;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.14;
+}
+
+.home h1 span {
+  display: block;
+}
+
+@media (max-width: 79.99rem) {
+  .home h1 { font-size: 3rem; }
+}
+
+@media (max-width: 59.99rem) {
+  .home h1 { font-size: 2.75rem; }
+  .home__hero { grid-template-columns: 62% 38%; }
+}
+
+@media (max-width: 44rem) {
+  .home h1 { font-size: 2.5rem; }
+}
+
+@media (max-width: 39rem) {
+  .home h1 { font-size: 2.0625rem; }
+}
+
+@media (max-width: 22rem) {
+  .home h1 { font-size: 1.8125rem; }
+}
+
+@media (max-width: 19.5rem) {
+  .home h1 { font-size: 1.6rem; }
+}
+
+.home__intro {
+  max-width: 24em;
+  font-size: clamp(1.0625rem, 1.55vw, 1.5rem);
+  color: var(--secondary);
+  letter-spacing: -0.01em;
+  line-height: 1.46;
+}
+
+/* The transparent margins blend the studio light into the surrounding paper.
+   Leave the colored glass and the small shadow at its base intact. */
+.home__glass {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(119%, 82svh);
+  left: min(2.35vw, 2.625rem);
+  margin-block: -11%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 89%, transparent);
+  mask-composite: intersect;
+}
+
+.home__glass svg {
+  position: absolute;
+}
+
+.home__glass img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: url(#glass-paper);
+}
+
+/* A single light pass. The default presentation is still. */
+@media (prefers-reduced-motion: no-preference) {
+  .home__glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 39%, rgb(255 255 255 / 32%) 48%, transparent 55%);
+    animation: glass-sheen 2.6s 0.45s ease-in-out both;
+  }
+}
+
+@keyframes glass-sheen {
+  from { transform: translateX(-80%); }
+  to { transform: translateX(80%); }
+}
+
+.home__footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.125rem max(1.125rem, env(safe-area-inset-bottom));
+  min-height: clamp(4rem, 9svh, 6rem);
+  font-size: clamp(0.8125rem, 1.04vw, 1rem);
+  color: var(--secondary);
+  line-height: 1.4;
+}
+
+@media (max-height: 31rem) and (min-width: 40rem) {
+  .home__header, .home__footer {
+    min-height: 0;
+    padding-block: 0.625rem;
+  }
+
+  .home__hero {
+    padding-block: 0.75rem;
+  }
+
+  .home h1 {
+    margin-block: 1rem;
+  }
+
+  .home__glass {
+    width: min(112%, 70svh);
+  }
+}
+
+@media (max-width: 47rem), (max-aspect-ratio: 9/10) {
+  .home {
+    --gutter: 5.25vw;
+  }
+
+  .home__header {
+    min-height: clamp(4.25rem, 10svh, 6.5rem);
+  }
+
+  .home__tagline {
+    display: none;
+  }
+
+  .home__hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(12rem, 1fr);
+    gap: clamp(0.5rem, 1.8svh, 1.5rem);
+    padding-block: clamp(1.25rem, 4.5svh, 3.5rem) 0;
+  }
+
+  .home__copy {
+    padding: 0;
+  }
+
+  .home__eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.065em;
+  }
+
+  .home__eyebrow::before {
+    width: 2.5em;
+  }
+
+  .home h1 {
+    line-height: 1.2;
+    margin-block: clamp(1.25rem, 3.8svh, 2.75rem) clamp(1rem, 3svh, 2rem);
+  }
+
+  .home__intro {
+    font-size: clamp(1rem, 4.35vw, 1.3125rem);
+    max-width: 17.75em;
+    text-wrap: pretty;
+  }
+
+  .home__glass {
+    /* Fit the illustration to the space below the copy, even on short phones. */
+    left: auto;
+    height: 100%;
+    max-height: min(104vw, 48svh);
+    width: auto;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+
+  .home__glass img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .home__footer {
+    font-size: clamp(0.75rem, 3vw, 0.875rem);
+    min-height: clamp(3.5rem, 8.3svh, 5rem);
+    gap: 0.4rem;
+  }
+}

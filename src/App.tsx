@@ -1,50 +1,58 @@
 export default function App() {
   return (
-    <div
-      className="temporary-home"
-      onPointerMove={(event) => {
-        event.currentTarget.style.setProperty('--mouse-x', `${event.clientX}px`);
-        event.currentTarget.style.setProperty('--mouse-y', `${event.clientY}px`);
-      }}
-    >
-      <div className="temporary-home__grid" aria-hidden="true" />
-      <div className="temporary-home__orb" aria-hidden="true" />
-      <div className="temporary-home__ring" aria-hidden="true" />
-
-      <header className="temporary-home__header">
-        <div className="temporary-home__brand">
+    <div className="home">
+      <header className="home__header">
+        <div className="home__brand">
           <img
-            className="temporary-home__mark"
             src="/brand/cumulative-labs-symbol.svg"
             alt=""
-            aria-hidden="true"
-            width="360"
-            height="360"
-            draggable="false"
+            width="56"
+            height="56"
           />
-          <span className="temporary-home__wordmark">Cumulative Labs</span>
+          Cumulative Labs
         </div>
-        <span className="temporary-home__status">Building quietly · 2026</span>
+        <span className="home__tagline">Intelligence that compounds.</span>
       </header>
 
-      <main className="temporary-home__main">
-        <section className="temporary-home__hero" aria-labelledby="temporary-home-headline">
-          <p className="temporary-home__eyebrow">Building Cumulative OS</p>
-          <h1 className="temporary-home__headline" id="temporary-home-headline">
-            <span>Complex underneath.</span>
+      <main className="home__hero">
+        <div className="home__copy">
+          <p className="home__eyebrow">Building Cumulative OS</p>
+          <h1>
+            <span>Complex underneath.</span>{' '}
             <span>Simple in the hand.</span>
           </h1>
-          <p className="temporary-home__subhead">
-            Cumulative Labs is building a new operating layer for how work gets done.
+          <p className="home__intro">
+            We’re bringing your team’s notes, decisions and job history together in one conversation.
           </p>
-        </section>
+        </div>
+        <div className="home__glass" aria-hidden="true">
+          {/* Fade near-white studio light to transparency if a viewer recolors the page. */}
+          <svg width="0" height="0" focusable="false" aria-hidden="true">
+            <defs>
+              <filter id="glass-paper" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="1 0 0 0 0
+                          0 1 0 0 0
+                          0 0 1 0 0
+                          -1.25 -3 -0.75 4.86 0"
+                />
+              </filter>
+            </defs>
+          </svg>
+          <img
+            src="/visuals/glass-c.webp"
+            alt=""
+            width="1254"
+            height="1254"
+            fetchPriority="high"
+          />
+        </div>
       </main>
 
-      <div className="temporary-home__hairline" aria-hidden="true" />
-
-      <footer className="temporary-home__footer">
+      <footer className="home__footer">
         <span>© 2026 Cumulative Labs</span>
-        <span className="temporary-home__footer-location">Madison, Wisconsin</span>
+        <span>Madison, Wisconsin</span>
       </footer>
     </div>
   );
