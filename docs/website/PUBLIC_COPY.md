@@ -6,7 +6,7 @@ Single-page design for Cumulative Labs.
 
 Title: Cumulative Labs
 
-Description: Cumulative Labs is building Cumulative OS to bring your team’s notes, decisions and job history together in one conversation.
+Description: Cumulative Labs is building Cumulative OS, an AI operating system that brings together human judgment, machine intelligence, and real-world execution.
 
 ## header
 
@@ -22,7 +22,7 @@ Complex underneath.
 
 Simple in the hand.
 
-We’re bringing your team’s notes, decisions and job history together in one conversation.
+We’re building an AI operating system that brings together human judgment, machine intelligence, and real-world execution. Designed to grow more capable as your business does.
 
 ## footer
 
