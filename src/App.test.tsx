@@ -71,6 +71,16 @@ describe('Cumulative Labs Glass homepage', () => {
     expect(images[1]).toMatch(/fetchpriority="high"/i);
   });
 
+  it('keeps both headline layouts responsive to text enlargement', async () => {
+    const css = await readFile(new URL('./styles/glass-home.css', import.meta.url), 'utf8');
+    const sizes = [...css.matchAll(/\.home h1\s*\{[^}]*?font-size:\s*([^;]+);/g)];
+
+    expect(sizes).toHaveLength(2);
+    for (const [, size] of sizes) {
+      expect(size).toMatch(/^clamp\([\d.]+rem, [\d.]+rem \+ [\d.]+vw, [\d.]+rem\)$/);
+    }
+  });
+
   it('keeps the light pass opt-in to motion and plays it once', async () => {
     const css = await readFile(new URL('./styles/glass-home.css', import.meta.url), 'utf8');
     expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.home__glass::after\s*\{[^}]*animation: glass-sheen/);
