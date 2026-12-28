@@ -1,6 +1,6 @@
 # Cumulative Labs Public Website
 
-This repository contains the public website for Cumulative Labs. It is a static Vite, React, and TypeScript project with handcrafted CSS and lightweight SVG/CSS motion. The production build prerenders the public homepage into HTML; React hydrates its navigation and ambient effects in the browser. No runtime server is required.
+This repository contains the public website for Cumulative Labs. It is a static Vite, React, and TypeScript project with handcrafted CSS and lightweight SVG/CSS motion. The production build prerenders the public homepage into HTML. The text and artwork display without JavaScript. CSS provides the optional light effect. No runtime server is required.
 
 ## Local development
 
@@ -24,19 +24,13 @@ npm run preview
 
 ## Public content and design
 
-- Editable homepage content and metadata: `src/content/site.ts`
+- Homepage copy and metadata: `src/App.tsx` and `index.html`
 - Public-copy record: `docs/website/PUBLIC_COPY.md`
 - Visual direction: `docs/website/VISUAL_DIRECTION.md`
 - Public-safety rules: `docs/website/PUBLIC_SAFETY.md`
-- Production web assets: `public/brand/`
+- Production web assets: `public/brand/` and `public/visuals/`
 - Favicon assets: `public/favicons/`
 - Social-preview image: `public/og/`
-
-## Updating public information
-
-Change the public contact address only in `src/content/site.ts`. Header, closing, and footer contact links all derive from that configuration.
-
-System status labels are also defined in `src/content/site.ts`. Keep status language factual, restrained, and consistent with the actual public state of the work.
 
 ## Review and deployment
 

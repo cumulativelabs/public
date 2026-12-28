@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import App from './App';
@@ -6,7 +7,7 @@ function renderApp() {
   return renderToStaticMarkup(<App />);
 }
 
-describe('Cumulative Labs temporary homepage', () => {
+describe('Cumulative Labs Glass homepage', () => {
   it('renders one page-level heading with the selected message', () => {
     const markup = renderApp();
 
@@ -14,17 +15,17 @@ describe('Cumulative Labs temporary homepage', () => {
     expect(markup).toContain('Building Cumulative OS');
     expect(markup).toContain('Complex underneath.');
     expect(markup).toContain('Simple in the hand.');
-    expect(markup).toContain('Cumulative Labs is building a new operating layer for how work gets done.');
+    expect(markup).toContain('We’re bringing your team’s notes, decisions and job history together in one conversation.');
   });
 
   it('uses the existing Cumulative Labs brand symbol in the header', () => {
     const markup = renderApp();
 
     expect(markup).toContain('src="/brand/cumulative-labs-symbol.svg"');
-    expect(markup).toContain('temporary-home__wordmark');
+    expect(markup).toMatch(/<header[^>]*>.*Cumulative Labs.*<\/header>/);
   });
 
-  it('keeps the temporary homepage intentionally free of calls to action', () => {
+  it('keeps the homepage intentionally free of calls to action', () => {
     const markup = renderApp();
 
     expect(markup).not.toContain('<button');
@@ -46,18 +47,33 @@ describe('Cumulative Labs temporary homepage', () => {
     }
   });
 
-  it('renders the quiet status and footer', () => {
+  it('renders the tagline and footer', () => {
     const markup = renderApp();
 
-    expect(markup).toContain('Building quietly · 2026');
+    expect(markup).toContain('Intelligence that compounds.');
+    expect(markup).not.toContain('Building quietly');
     expect(markup).toContain('<footer');
     expect(markup).toContain('© 2026 Cumulative Labs');
     expect(markup).toContain('Madison, Wisconsin');
   });
 
-  it('marks decorative visual layers as hidden from assistive technology', () => {
+  it('reserves space for both decorative images and prioritizes the sculpture', () => {
     const markup = renderApp();
+    const images = markup.match(/<img [^>]*>/g) ?? [];
 
-    expect((markup.match(/aria-hidden="true"/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    expect(images).toHaveLength(2);
+    for (const image of images) {
+      expect(image).toContain('alt=""');
+      expect(image).toMatch(/width="[1-9]\d*"/);
+      expect(image).toMatch(/height="[1-9]\d*"/);
+    }
+    expect(images[1]).toContain('/visuals/glass-c.webp');
+    expect(images[1]).toMatch(/fetchpriority="high"/i);
+  });
+
+  it('keeps the light pass opt-in to motion and plays it once', async () => {
+    const css = await readFile(new URL('./styles/glass-home.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.home__glass::after\s*\{[^}]*animation: glass-sheen/);
+    expect(css).not.toContain('infinite');
   });
 });

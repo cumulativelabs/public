@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 
 import App from './App';
-import './styles/temporary-home.css';
+import './styles/glass-home.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Root element not found.');
