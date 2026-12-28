@@ -15,7 +15,7 @@ describe('Cumulative Labs Glass homepage', () => {
     expect(markup).toContain('Building Cumulative OS');
     expect(markup).toContain('Complex underneath.');
     expect(markup).toContain('Simple in the hand.');
-    expect(markup).toContain('We’re bringing your team’s notes, decisions and job history together in one conversation.');
+    expect(markup).toContain('We’re building an AI operating system that brings together human judgment, machine intelligence, and real-world execution. Designed to grow more capable as your business does.');
   });
 
   it('uses the existing Cumulative Labs brand symbol in the header', () => {

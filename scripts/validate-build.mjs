@@ -27,7 +27,7 @@ for (const text of [
   'Building Cumulative OS',
   'Complex underneath.',
   'Simple in the hand.',
-  'We’re bringing your team’s notes, decisions and job history together in one conversation.',
+  'We’re building an AI operating system that brings together human judgment, machine intelligence, and real-world execution. Designed to grow more capable as your business does.',
   '/brand/cumulative-labs-symbol.svg',
   'Intelligence that compounds.',
   '/visuals/glass-c.webp',
@@ -36,7 +36,14 @@ for (const text of [
   if (!html.includes(text)) failures.push(`Prerendered HTML is missing: ${text}`);
 }
 
+const description = 'Cumulative Labs is building Cumulative OS, an AI operating system that brings together human judgment, machine intelligence, and real-world execution.';
+for (const field of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+  const tag = html.match(/<meta\b[^>]*>/g)?.find((meta) => meta.includes(field));
+  if (!tag?.includes(`content="${description}"`)) failures.push(`Unexpected description for ${field}`);
+}
+
 for (const text of [
+  'team’s notes, decisions and job history',
   'Building quietly',
   'See What We’re Building',
   'Private Research System',

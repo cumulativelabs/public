@@ -22,7 +22,7 @@ export default function App() {
             <span>Simple in the hand.</span>
           </h1>
           <p className="home__intro">
-            We’re bringing your team’s notes, decisions and job history together in one conversation.
+            We’re building an AI operating system that brings together human judgment, machine intelligence, and real-world execution. Designed to grow more capable as your business does.
           </p>
         </div>
         <div className="home__glass" aria-hidden="true">
